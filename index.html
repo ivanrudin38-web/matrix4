@@ -1,0 +1,80 @@
+llStyle = 'rgba(0, 0, 0, 0.05)';
+                ctx.fillRect(0, 0, width, height);
+                ctx.font = fontSize + 'px "Courier New", monospace';
+                ctx.textAlign = 'center';
+
+                for (let i = 0; i < drops.length; i++) {
+                    const char = chars[Math.floor(Math.random() * chars.length)];
+                    const x = i * fontSize + fontSize / 2;
+                    const y = drops[i] * fontSize;
+                    const brightness = Math.min(1, (drops[i] + 20) / 20);
+                    const green = Math.floor(100 + 155 * brightness);
+                    const alpha = 0.3 + 0.7 * brightness;
+                    ctx.fillStyle = `rgba(0, ${green}, 50, ${alpha})`;
+                    ctx.fillText(char, x, y);
+                    if (drops[i] > 0 && drops[i] < 1.5) {
+                        ctx.fillStyle = 'rgba(180, 255, 180, 0.95)';
+                        ctx.fillText(char, x, y);
+                    }
+                    drops[i] += speeds[i] * 0.15;
+                    if (drops[i] * fontSize > height + 50) {
+                        drops[i] = -Math.random() * 40;
+                        speeds[i] = 0.5 + Math.random() * 1.8;
+                    }
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
+
+            window.addEventListener('resize', function() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width;
+                canvas.height = height;
+                const newCols = Math.floor(width / fontSize);
+                if (newCols !== drops.length) {
+                    const oldLen = drops.length;
+                    drops.length = newCols;
+                    speeds.length = newCols;
+                    for (let i = oldLen; i < newCols; i++) {
+                        drops[i] = Math.random() * -100;
+                        speeds[i] = 0.5 + Math.random() * 1.8;
+                    }
+                }
+            });
+
+            document.getElementById('btn1').addEventListener('click', function() {
+                const orig = this.textContent;
+                this.textContent = '🔥 СКОРО!';
+                this.style.borderColor = '#ffcc00';
+                this.style.color = '#ffcc00';
+                this.style.textShadow = '0 0 30px #ffcc00';
+                this.style.boxShadow = '0 0 60px rgba(255, 204, 0, 0.6)';
+                setTimeout(() => {
+                    this.textContent = orig;
+                    this.style.borderColor = '#00ff41';
+                    this.style.color = '#00ff41';
+                    this.style.textShadow = '0 0 10px #00ff41';
+                    this.style.boxShadow = '0 0 25px rgba(0, 255, 65, 0.3)';
+                }, 1500);
+            });
+
+            document.getElementById('btn2').addEventListener('click', function() {
+                const orig = this.textContent;
+                this.textContent = '⚡ ОЧЕНЬ СКОРО! ⚡';
+                this.style.borderColor = '#ffdd00';
+                this.style.color = '#ffdd00';
+                this.style.textShadow = '0 0 40px #ffdd00, 0 0 80px #ffaa00';
+                this.style.boxShadow = '0 0 80px rgba(255, 220, 0, 0.7)';
+                setTimeout(() => {
+                    this.textContent = orig;
+                    this.style.borderColor = '#00ff88';
+                    this.style.color = '#00ff88';
+                    this.style.textShadow = '0 0 10px #00ff88';
+                    this.style.boxShadow = '0 0 25px rgba(0, 255, 136, 0.3)';
+                }, 1500);
+            });
+        })();
+    </script>
+</body>
+</html>
